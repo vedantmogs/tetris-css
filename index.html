@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TETRIS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Title -->
+  <h1 id="title">◈ TETRIS ◈</h1>
+
+  <!-- Main game area -->
+  <div id="game-area">
+
+    <!-- LEFT PANEL: Hold + Score + Hi-Score -->
+    <div class="side-panel">
+
+      <div class="panel-box">
+        <div class="panel-label">HOLD</div>
+        <canvas id="hold-canvas" width="88" height="66"></canvas>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-label">SCORE</div>
+        <div class="panel-value" id="score-value">0</div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-label">BEST</div>
+        <div class="panel-value hiscore-value" id="hiscore-value">0</div>
+      </div>
+
+    </div>
+
+    <!-- CENTER: Board canvas with overlay -->
+    <div id="board-wrapper">
+      <canvas id="board"></canvas>
+
+      <!-- Overlay for Start / Pause / Game Over -->
+      <div id="overlay">
+        <div id="overlay-title">TETRIS</div>
+        <div id="overlay-msg">Press START or Enter to play</div>
+        <button id="start-btn" class="btn">START GAME</button>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: Next + Level + Lines -->
+    <div class="side-panel">
+
+      <div class="panel-box">
+        <div class="panel-label">NEXT</div>
+        <canvas id="next-canvas" width="88" height="66"></canvas>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-label">LEVEL</div>
+        <div class="panel-value" id="level-value">
+          <div><span id="level-flash">1</span></div>
+          <div id="speed-value" style="font-size:10px;color:#8fbfcf;margin-top:6px;">speed: 800ms</div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-label">LINES</div>
+        <div class="panel-value" id="lines-value">0</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Control buttons -->
+  <div id="controls-bar">
+    <button id="pause-btn" class="btn btn-secondary" disabled>PAUSE</button>
+  </div>
+
+  <!-- Mobile touch buttons -->
+  <div id="mobile-controls">
+    <div class="mob-row">
+      <button class="mob-btn" id="btn-hold">HOLD<br>C</button>
+      <button class="mob-btn" id="btn-rotate">ROT↺<br>TAP</button>
+      <button class="mob-btn" id="btn-drop">DROP↓<br>SPC</button>
+    </div>
+    <div class="mob-row">
+      <button class="mob-btn" id="btn-left">◀ LEFT</button>
+      <button class="mob-btn" id="btn-down">▼ SOFT</button>
+      <button class="mob-btn" id="btn-right">RIGHT ▶</button>
+    </div>
+  </div>
+
+  <!-- Keyboard legend (desktop) -->
+  <div id="key-legend">
+    <span class="key-item"><kbd>←→</kbd> Move</span>
+    <span class="key-item"><kbd>↑</kbd><kbd>X</kbd> Rotate CW</span>
+    <span class="key-item"><kbd>Z</kbd> Rotate CCW</span>
+    <span class="key-item"><kbd>↓</kbd> Soft Drop</span>
+    <span class="key-item"><kbd>SPACE</kbd> Hard Drop</span>
+    <span class="key-item"><kbd>C</kbd> Hold</span>
+    <span class="key-item"><kbd>P</kbd> Pause</span>
+  </div>
+
+</div><!-- /#app -->
+
+<!-- Scripts: load in dependency order -->
+<script src="constants.js"></script>
+<script src="board.js"></script>
+<script src="block.js"></script>
+<script src="main.js"></script>
+
+</body>
+</html>
